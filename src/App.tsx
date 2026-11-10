@@ -1,21 +1,65 @@
-import { Button } from "@/components/ui/button"
 
-export function App() {
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card"
+import { useState } from "react";
+import GameScreen from "./components/GameScreen";
+import Result from "./components/Result";
+import score from "./components/Result"
+
+
+
+function App() {
+  const [screen, setScreen] =
+    useState<"home" | "game" | "results">("home");
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+    <main className="min-h-screen flex items-center justify-center p-6">
+
+      {screen === "home" && (
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <CardTitle className="font-heading text-2xl">
+              Vindle
+            </CardTitle>
+
+            <CardDescription>
+              Guess the album.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <Button
+              className="w-full"
+              onClick={() => setScreen("game")}
+            >
+              Start Game
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {screen === "game" && (
+        <GameScreen
+          onBack={() => setScreen("home")}
+          onResults={() => setScreen("results")}
+        />
+      )}
+
+      {screen === "results" && (
+        <Result
+          onHome={() => setScreen("home")}
+        />
+      )}
+
+    </main>
+  );
 }
+
 
 export default App
