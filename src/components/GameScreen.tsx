@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import AlbumCover from "./AlbumCover";
 import { useState } from "react";
+import GuessInput from "./GuessInput.tsx"
 
 
 interface GameScreenProps {
@@ -11,7 +12,8 @@ interface GameScreenProps {
 
 export default function GameScreen({ onBack, onResults, onScoreChange, }: GameScreenProps) {
     const [guessNumber, setGuessNumber] = useState(0);
-    
+    const correct: boolean = false
+    const answer: string = ""
     return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-6">
     <h1 className="text-3xl font-bold">Guess The Album</h1>
@@ -25,6 +27,10 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
 
     <p>Guess {guessNumber + 1} of 6</p>
 
+    <div className="flex flex-col items-center justify-center">
+        <GuessInput />
+    </div>
+
     <Button
         className="w-full"
         onClick={() => setGuessNumber((prev) => Math.min(prev + 1, 5))}
@@ -33,7 +39,7 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
         Skip Guess
     </Button>
 
-    {guessNumber == 5 && (
+    {(guessNumber == 5 || correct) ?  (
         
         <Button
         className="w-full"
@@ -42,7 +48,7 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
         >
             See results
         </Button>
-    )}
+    ):null }
 
     </div>
 

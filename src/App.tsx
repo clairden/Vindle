@@ -15,6 +15,7 @@ import score from "./components/Result"
 
 
 function App() {
+  const [score, setScore] = useState(0);
   const [screen, setScreen] =
     useState<"home" | "game" | "results">("home");
 
@@ -48,11 +49,13 @@ function App() {
         <GameScreen
           onBack={() => setScreen("home")}
           onResults={() => setScreen("results")}
+          onScoreChange={setScore}
         />
       )}
 
       {screen === "results" && (
         <Result
+        score={score}
           onHome={() => setScreen("home")}
         />
       )}
