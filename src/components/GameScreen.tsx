@@ -10,6 +10,13 @@ interface GameScreenProps {
     onScoreChange: (score: number) => void;
 }
 
+interface Album {
+    collectionId: number
+    collectionName: string
+    artistName: string
+    trackCount: number
+}
+
 export default function GameScreen({ onBack, onResults, onScoreChange, }: GameScreenProps) {
     const [guessNumber, setGuessNumber] = useState(0);
     const correct: boolean = false
@@ -33,8 +40,17 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
 
     <Button
         className="w-full"
+        //disabled={!selectedAlbum}
+        //onClick={() => {if (selectedAlbum) {onGuess(selectedAlbum)}}}
+        >
+        Submit Guess
+    </Button>
+
+    <Button
+        className="w-full"
         onClick={() => setGuessNumber((prev) => Math.min(prev + 1, 5))}
         disabled={guessNumber >= 5}
+        variant="secondary"
         >
         Skip Guess
     </Button>

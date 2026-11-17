@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import {
     Combobox,
@@ -12,32 +12,101 @@ import { InputGroupAddon } from "@/components/ui/input-group"
 import { SearchIcon } from "lucide-react"
 
 
-export default function GuessInput () {
-    const [options, setOptions] = useState<string[]>([])
-    const getDataFromAPI = () => {
-        fetch("https://api.spotify.com/v1/albums/{name}").then((response) => { //input api for albums
-            return response.json()
-        }).then((res) => {
-            for (var i = 0; i < 10; i++){ //amount of options returned at a time
-                options.push(res.data[i].album_name)//album object name
+
+interface Album {
+    collectionId: number
+    collectionName: string
+    artistName: string
+    trackCount: number
+}
+
+
+
+export default function GuessInput( ) {
+
+    const [input, setInput] = useState("")
+    const [options, setOptions] = useState<Album[]>([])
+    const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
+
+    useEffect(() => {
+        if (input.trim().length < 2) {
+            setOptions([])
+            return
+        }
+        
+
+        const controller = new AbortController()
+
+        const timeout = setTimeout(async () => {
+            try {
+                const params = new URLSearchParams({
+                    term: input,
+                    media: "music", 
+                    entity: "album",
+                    limit: "10",
+                    explicit: "Yes",
+                    attribute: "albumTerm",
+                })  
+
+                const response = await fetch(
+                    `https://itunes.apple.com/search?${params}`,
+                    { signal: controller.signal }
+                )
+
+                if (!response.ok) {
+                    throw new Error("API request failed")
+                }
+
+                const data = await response.json()
+                const albumsOnly = data.results.filter(
+                    (album: Album) => album.trackCount >= 3
+                )
+                setOptions(albumsOnly)
+
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    console.error("Search failed:", error)
+                    setOptions([])
+                }
             }
-            setOptions(options)
-        })
-    }
+        }, 400)
+
+        return () => {
+            clearTimeout(timeout)
+            controller.abort()
+        }
+    }, [input])
+
     return (
         <div className="max-w-sm">
-            <Combobox items={options}>
-                <ComboboxInput placeholder="Search..." showClear>
+            <Combobox
+                items={options}
+                itemToStringValue={(album) => album.collectionName}
+                itemToStringLabel={(album) =>
+                    `${album.collectionName} - ${album.artistName}`
+                }
+                value={selectedAlbum}
+                onValueChange={setSelectedAlbum}
+                inputValue={input}
+                onInputValueChange={setInput}
+                filter={null}
+            >
+                <ComboboxInput placeholder="Search albums..." showClear>
                     <InputGroupAddon>
                         <SearchIcon />
                     </InputGroupAddon>
                 </ComboboxInput>
+
                 <ComboboxContent>
-                    <ComboboxEmpty>No items found.</ComboboxEmpty>
+                    <ComboboxEmpty>No albums found.</ComboboxEmpty>
+
                     <ComboboxList>
-                        {(item) => (
-                            <ComboboxItem key={item} value ={item}>
-                                {item} onChange={getDataFromAPI}
+                        {(album) => (
+                            <ComboboxItem
+                                key={album.collectionId}
+                                value={album}
+                            >
+                                {album.collectionName} - {album.artistName}
                             </ComboboxItem>
                         )}
                     </ComboboxList>
@@ -45,5 +114,4 @@ export default function GuessInput () {
             </Combobox>
         </div>
     )
-
 }
