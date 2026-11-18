@@ -20,13 +20,22 @@ interface Album {
     trackCount: number
 }
 
+interface GuessInputProps {
+    onSelect: (album: Album | null) => void
+    disabled?: boolean
+}
 
 
-export default function GuessInput( ) {
+export default function GuessInput( { onSelect, disabled }: GuessInputProps ) {
 
     const [input, setInput] = useState("")
     const [options, setOptions] = useState<Album[]>([])
     const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
+
+    const handleValueChange = (album: Album | null) => {
+        setSelectedAlbum(album)
+        onSelect(album)   // tell GameScreen
+    }
 
     useEffect(() => {
         if (input.trim().length < 2) {
@@ -86,7 +95,8 @@ export default function GuessInput( ) {
                     `${album.collectionName} - ${album.artistName}`
                 }
                 value={selectedAlbum}
-                onValueChange={setSelectedAlbum}
+                onValueChange={handleValueChange}
+                disabled={disabled}
                 inputValue={input}
                 onInputValueChange={setInput}
                 filter={null}
