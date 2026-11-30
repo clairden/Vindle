@@ -18,6 +18,12 @@ function App() {
   const [screen, setScreen] =
     useState<"home" | "game" | "results">("home");
 
+    function startGame() {
+        setScore(0)
+        setFailed(false)
+        setScreen("game")
+    }
+    
   return (
     <main className="min-h-screen flex items-center justify-center p-6">
 
@@ -36,7 +42,7 @@ function App() {
           <CardContent>
             <Button
               className="w-full"
-              onClick={() => setScreen("game")}
+              onClick={startGame}
             >
               Start Game
             </Button>

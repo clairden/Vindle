@@ -2,6 +2,14 @@ import { Button } from "@/components/ui/button"
 import AlbumCover from "./AlbumCover";
 import { useState } from "react";
 import GuessInput from "./GuessInput.tsx"
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+    DialogFooter,
+} from "@/components/ui/dialog"
 
 
 interface GameScreenProps {
@@ -110,14 +118,36 @@ export default function GameScreen({ onResults, onScoreChange, onFail }: GameScr
         </Button>
     </div>
 
-    {gameOver && (
-                <Button 
-                    className="w-full" 
-                    variant="secondary" 
-                    onClick={onResults}>
-                    See results
+    <Dialog open={gameOver}>
+        <DialogContent showCloseButton={false}>
+            <DialogHeader>
+                <DialogTitle className="text-center font-heading">
+                    {correct ? "BANG!" : "Game Over!"}
+                </DialogTitle>
+
+                <DialogDescription className="text-center">
+                    {correct ?
+                        `You got it in ${guessNumber + 1} attempts!`
+                        :
+                        "You Lose"}
+                        <img
+                            src={correct ? "/Albums/bang.avif" : "/Albums/lose.jpg"}
+                            className="w-full rounded-lg"
+                        />
+                </DialogDescription>
+            </DialogHeader>
+
+            <DialogFooter>
+                <Button
+                    className="w-full"
+                    onClick={onResults}
+                >
+                    See Results
                 </Button>
-            )}
+            </DialogFooter>
+        </DialogContent>
+    </Dialog>
+
 
     </div>
 
