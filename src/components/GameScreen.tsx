@@ -8,6 +8,7 @@ interface GameScreenProps {
     onBack: () => void;
     onResults: () => void;
     onScoreChange: (score: number) => void;
+    onFail: (fail: boolean) => void;
 }
 
 interface Album {
@@ -17,25 +18,27 @@ interface Album {
     trackCount: number
 }
 
+
 interface question {
     imgSrc: string
     answerID: number[]
 }
 
-const QUESTION: question = {
-    imgSrc:"/Albums/ColoringBook.jpg",
-    answerID: [1659935873]
+const QUESTION: question = {      //-------SET QUESTION HERE-------\\
+    imgSrc:"/Albums/late.jpg",             //ALBUM PICTURE
+    answerID: [1440763821]                 //ALBUM ID - get from api search call
 }
 
 
-const ANSWER_IDS = [1659935873] //coloring book - chance the rapper
+//const ANSWER_IDS = [1440763821] //Late Registration - Kanye West
 
 
 
-    const isCorrect = (album: Album) =>
-    ANSWER_IDS.includes(album.collectionId)
+    //const isCorrect = (album: Album) =>
+    //ANSWER_IDS.includes(album.collectionId)
 
-export default function GameScreen({ onBack, onResults, onScoreChange, }: GameScreenProps) {
+export default function GameScreen({ onResults, onScoreChange, onFail }: GameScreenProps) {
+
     const [guessNumber, setGuessNumber] = useState(0)
     const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null)
     const [correct, setCorrect] = useState(false)
@@ -47,11 +50,13 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
     const nextGuess = () => {
         if (guessNumber >= 5) {
             setFailed(true)
+            onFail(true)
+            onScoreChange(guessNumber)
         } else {
             setGuessNumber(prev => prev + 1)
         }
         setSelectedAlbum(null)
-        setInputKey(k => k + 1)   // remounts GuessInput -> clears it
+        setInputKey(k => k + 1)   // clears guess input
     }
 
 
@@ -60,7 +65,7 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
 
         if (QUESTION.answerID.includes(selectedAlbum.collectionId)) {
             setCorrect(true)
-            onScoreChange(6 - guessNumber)   // fewer guesses = higher score
+            onScoreChange(guessNumber)   // set score to number of guesses
         } else {
             nextGuess()
         }
@@ -72,7 +77,7 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
 
     <div className="w-80">
         <AlbumCover
-          imageSrc={QUESTION.imgSrc} //input picture source destination
+            imageSrc={QUESTION.imgSrc}
             guessNumber={guessNumber}
         />
     </div>
@@ -87,28 +92,29 @@ export default function GameScreen({ onBack, onResults, onScoreChange, }: GameSc
             />
     </div>
 
-    <Button
-        className="w-full"
-        onClick={handleSubmit}
-        disabled={!selectedAlbum || gameOver}
-        >
-        Submit Guess
-    </Button>
+    <div className="inline-flex items-center justify-center gap-3 ">
+        <Button
+            className="w-full"
+            onClick={handleSubmit}
+            disabled={!selectedAlbum || gameOver}
+            >
+            Submit Guess
+        </Button>
 
-    <Button
-        className="w-full"
-        onClick={nextGuess}
-        disabled={gameOver}
-        variant="secondary"
-        >
-        Skip Guess
-    </Button>
+        <Button
+            onClick={nextGuess}
+            disabled={gameOver}
+            variant="secondary"
+            >
+            Skip
+        </Button>
+    </div>
 
     {gameOver && (
                 <Button 
-                className="w-full" 
-                variant="secondary" 
-                onClick={onResults}>
+                    className="w-full" 
+                    variant="secondary" 
+                    onClick={onResults}>
                     See results
                 </Button>
             )}

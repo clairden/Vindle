@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -10,12 +9,12 @@ import {
 import { useState } from "react";
 import GameScreen from "./components/GameScreen";
 import Result from "./components/Result";
-import score from "./components/Result"
 
 
 
 function App() {
   const [score, setScore] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [screen, setScreen] =
     useState<"home" | "game" | "results">("home");
 
@@ -50,12 +49,14 @@ function App() {
           onBack={() => setScreen("home")}
           onResults={() => setScreen("results")}
           onScoreChange={setScore}
+          onFail={setFailed}
         />
       )}
 
       {screen === "results" && (
         <Result
         score={score}
+        failed={failed}
           onHome={() => setScreen("home")}
         />
       )}

@@ -8,7 +8,7 @@ interface AlbumCoverProps {
 export default function AlbumCover({
     imageSrc,
     guessNumber,
-}: AlbumCoverProps) {
+    }: AlbumCoverProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
