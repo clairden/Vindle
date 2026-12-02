@@ -74,8 +74,8 @@ export default function Result({ score, failed, onHome }: ResultProps) {
                 Results
             </CardTitle>
             <div className="items-center justify-center pr-10 pl-10 text-center">
-                <img className="rounded-2xl" src="/Albums/late.jpg"/>
-                <h1 className="pt-3">Late Registration - Kanye West</h1>
+                <img className="rounded-2xl" src="/Albums/question.jpg"/>
+                <h1 className="pt-3">The Miseducation of Lauryn Hill - Lauryn Hill</h1>
             </div>
             <CardHeader className="text-center">
                 {resultMsg}

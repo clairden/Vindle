@@ -33,12 +33,12 @@ interface question {
 }
 
 const QUESTION: question = {      //-------SET QUESTION HERE-------\\
-    imgSrc:"/Albums/late.jpg",             //ALBUM PICTURE
-    answerID: [1440763821]                 //ALBUM ID - get from api search call
+    imgSrc:"/Albums/question.jpg",             //ALBUM PICTURE
+    answerID: [1276760743]                 //ALBUM ID - get from api search call
 }
 
 
-//const ANSWER_IDS = [1440763821] //Late Registration - Kanye West
+//const ANSWER_IDS = [1276760743] // The Miseducation of Lauryn Hill
 
 
 
