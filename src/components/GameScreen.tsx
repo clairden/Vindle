@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog"
 
 
+
 interface GameScreenProps {
     onBack: () => void;
     onResults: () => void;
@@ -80,7 +81,7 @@ export default function GameScreen({ onResults, onScoreChange, onFail }: GameScr
     }
 
     return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-6">
+    <div className="min-h-screen flex flex-col items-center justify-center gap-6 relative z-10 min-h-screen">
     <h1 className="text-3xl font-bold">Guess The Album</h1>
 
     <div className="w-80">
@@ -90,33 +91,35 @@ export default function GameScreen({ onResults, onScoreChange, onFail }: GameScr
         />
     </div>
 
-    <p>Guess {guessNumber + 1} of 6</p>
+        <p>Guess {guessNumber + 1} of 6</p>
+        <div className="flex flex-col items-center gap-4 w-full max-w-sm bg-card rounded-xl p-5 border">
 
-    <div className="flex flex-col items-center justify-center">
-        <GuessInput
-                key={inputKey}
-                onSelect={setSelectedAlbum}
-                disabled={gameOver}
-            />
-    </div>
+            <div className="flex flex-col items-center justify-center">
+                <GuessInput
+                        key={inputKey}
+                        onSelect={setSelectedAlbum}
+                        disabled={gameOver}
+                    />
+            </div>
 
-    <div className="inline-flex items-center justify-center gap-3 ">
-        <Button
-            className="w-full"
-            onClick={handleSubmit}
-            disabled={!selectedAlbum || gameOver}
-            >
-            Submit Guess
-        </Button>
+            <div className="inline-flex items-center justify-center gap-3 ">
+                <Button
+                    className="w-full"
+                    onClick={handleSubmit}
+                    disabled={!selectedAlbum || gameOver}
+                    >
+                    Submit Guess
+                </Button>
 
-        <Button
-            onClick={nextGuess}
-            disabled={gameOver}
-            variant="secondary"
-            >
-            Skip
-        </Button>
-    </div>
+                <Button
+                    onClick={nextGuess}
+                    disabled={gameOver}
+                    variant="secondary"
+                    >
+                    Skip
+                </Button>
+            </div>
+        </div>
 
     <Dialog open={gameOver}>
         <DialogContent showCloseButton={false}>

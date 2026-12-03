@@ -5,6 +5,7 @@
 @import "@fontsource-variable/inter";
 @custom-variant dark (&:is(.dark *));
 
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Poppins', sans-serif;

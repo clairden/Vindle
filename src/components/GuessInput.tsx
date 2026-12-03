@@ -8,7 +8,8 @@ import {
     ComboboxList,
 } from "@/components/ui/combobox"
 import { InputGroupAddon } from "@/components/ui/input-group"
-import { SearchIcon } from "lucide-react"
+import { Container, SearchIcon } from "lucide-react"
+
 
 
 
@@ -86,41 +87,41 @@ export default function GuessInput( { onSelect, disabled }: GuessInputProps ) {
     }, [input])
 
     return (
-        <div className="max-w-sm">
-            <Combobox
-                items={options}
-                itemToStringValue={(album) => album.collectionName}
-                itemToStringLabel={(album) =>
-                    `${album.collectionName} - ${album.artistName}`
-                }
-                value={selectedAlbum}
-                onValueChange={handleValueChange}
-                disabled={disabled}
-                inputValue={input}
-                onInputValueChange={setInput}
-                filter={null}
-            >
-                <ComboboxInput placeholder="Search albums..." showClear>
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                </ComboboxInput>
+        <div className="max-w-sm relative z-10 ">
+                <Combobox
+                    items={options}
+                    itemToStringValue={(album) => album.collectionName}
+                    itemToStringLabel={(album) =>
+                        `${album.collectionName} - ${album.artistName}`
+                    }
+                    value={selectedAlbum}
+                    onValueChange={handleValueChange}
+                    disabled={disabled}
+                    inputValue={input}
+                    onInputValueChange={setInput}
+                    filter={null}
+                >
+                    <ComboboxInput placeholder="Search albums..." showClear>
+                        <InputGroupAddon>
+                            <SearchIcon />
+                        </InputGroupAddon>
+                    </ComboboxInput>
 
-                <ComboboxContent>
-                    <ComboboxEmpty>No albums found.</ComboboxEmpty>
+                    <ComboboxContent>
+                        <ComboboxEmpty>No albums found.</ComboboxEmpty>
 
-                    <ComboboxList>
-                        {(album) => (
-                            <ComboboxItem
-                                key={album.collectionId}
-                                value={album}
-                            >
-                                {album.collectionName} - {album.artistName}
-                            </ComboboxItem>
-                        )}
-                    </ComboboxList>
-                </ComboboxContent>
-            </Combobox>
+                        <ComboboxList>
+                            {(album) => (
+                                <ComboboxItem
+                                    key={album.collectionId}
+                                    value={album}
+                                >
+                                    {album.collectionName} - {album.artistName}
+                                </ComboboxItem>
+                            )}
+                        </ComboboxList>
+                    </ComboboxContent>
+                </Combobox>
         </div>
     )
 }
